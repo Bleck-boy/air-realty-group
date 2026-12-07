@@ -1,0 +1,13 @@
+{
+  "default": "arg",
+  "layer": "layers/arg.json",
+  "ar": { "modes": "scene-viewer quick-look" },
+  "models": [
+    {
+      "id": "arg",
+      "name": "Air Realty Group",
+      "file": "models/arg-66969bf4.glb",
+      "alt": "A model of the Air Realty Group building, 1 m long"
+    }
+  ]
+}

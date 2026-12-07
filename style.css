@@ -1,0 +1,276 @@
+/* The base look. A layer replaces some of these, see app.js. */
+:root {
+  --sky: #2a2c2e;
+  --button: #36383a;
+  /* The music button's colour. */
+  --accent: var(--button);
+  --menu-opacity: 0.9;
+  --text: #ecebe8;
+  --edge: 1rem;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Wins over the display of the buttons below. */
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+/* The 3D area fills the screen, and the page doesn't scroll. */
+body {
+  margin: 0;
+  overflow: hidden;
+  background: var(--sky);
+  color: var(--text);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+h1,
+h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+p {
+  margin: 0.5rem 0 0;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+/* Read by screen readers, not shown. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  display: flex;
+}
+
+model-viewer {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  background: var(--sky);
+}
+
+/* "Model not found" and errors, in the middle of the 3D area. */
+#message {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: var(--edge);
+  text-align: center;
+  pointer-events: none;
+}
+
+#message:empty {
+  display: none;
+}
+
+/* The buttons on the page: "..." bottom left, AR bottom right. */
+.page-button {
+  position: fixed;
+  bottom: calc(var(--edge) + env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 1.375rem;
+  background: var(--button);
+  color: var(--text);
+  font: 600 1rem/1 system-ui, sans-serif;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#menu-button {
+  left: calc(var(--edge) + env(safe-area-inset-left));
+  padding: 0;
+}
+
+/* Round, in the middle, in the layer's accent colour. */
+#music-button {
+  left: 50%;
+  width: 3.25rem;
+  height: 3.25rem;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: translateX(-50%);
+}
+
+#music-button[aria-pressed="true"] .when-off,
+#music-button[aria-pressed="false"] .when-on {
+  display: none;
+}
+
+/* Inside model-viewer, which fills the screen. */
+#ar-button {
+  position: absolute;
+  right: calc(var(--edge) + env(safe-area-inset-right));
+  padding-left: 0.75rem;
+}
+
+/* Nothing sits on top of the open menu. */
+[data-menu="open"] .page-button {
+  visibility: hidden;
+}
+
+/* Keeps the dialogs hidden in browsers too old for them. */
+dialog:not([open]) {
+  display: none;
+}
+
+dialog {
+  border: 0;
+  color: var(--text);
+}
+
+/* The menu slides up from the bottom and grows with its list, up to 70% of the screen. */
+#menu {
+  inset: auto 0 0;
+  width: 100%;
+  max-width: 36rem;
+  max-height: 70vh;
+  max-height: 70dvh;
+  margin: 0 auto;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 1rem 1rem 0 0;
+  background: transparent;
+  isolation: isolate;
+}
+
+#menu[open] {
+  display: flex;
+  animation: slide-up 0.25s ease-out;
+}
+
+/* The background alone is see-through, so the text stays solid. */
+#menu::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--button);
+  opacity: var(--menu-opacity);
+}
+
+#menu::backdrop {
+  background: rgb(0 0 0 / 0.2);
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #menu[open] {
+    animation: none;
+  }
+}
+
+.sheet {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.handle {
+  flex: none;
+  width: 100%;
+  height: 1.75rem;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.handle::after {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 0.3rem;
+  margin: auto;
+  border-radius: 1rem;
+  background: var(--text);
+  opacity: 0.5;
+}
+
+#menu-title {
+  padding: 0 1.25rem;
+  font-size: 1.125rem;
+}
+
+/* After 70% of the screen, the list scrolls inside the menu. */
+.menu-list {
+  margin: 0;
+  padding: 0 1.25rem 1rem;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.menu-list a {
+  display: block;
+  padding: 0.75rem 0;
+}
+
+/* The AR prompt. */
+#ar-prompt {
+  max-width: min(26rem, 100% - 2rem);
+  padding: 1.25rem;
+  border-radius: 1rem;
+  background: var(--button);
+}
+
+#ar-prompt::backdrop {
+  background: rgb(0 0 0 / 0.4);
+}
+
+#ar-prompt button {
+  min-height: 2.75rem;
+  margin: 1rem 0.5rem 0 0;
+  padding: 0 1rem;
+  border: 1px solid var(--text);
+  border-radius: 1.375rem;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+#ar-prompt #open-ar {
+  background: var(--text);
+  color: var(--button);
+}

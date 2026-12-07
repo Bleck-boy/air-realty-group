@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Air Realty Group</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="vendor/model-viewer.min.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <!-- Hidden on screen, so the 3D area gets the space. Screen readers still read the model's name. -->
+  <h1 id="name" class="visually-hidden">Air Realty Group</h1>
+  <main id="stage"></main>
+  <p id="message" role="status"></p>
+
+  <button id="menu-button" class="page-button" type="button" aria-label="Menu" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor">
+      <circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/>
+    </svg>
+  </button>
+
+  <!-- Only a layer with music shows it. A tap starts the music, the next tap stops it. -->
+  <button id="music-button" class="page-button" type="button" aria-label="Music" aria-pressed="false" hidden>
+    <svg class="when-off" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor">
+      <path d="M9 17.5a3 3 0 1 1-2-2.83V5l11-2v12.5a3 3 0 1 1-2-2.83V6.4l-7 1.27Z"/>
+    </svg>
+    <svg class="when-on" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor">
+      <rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/>
+    </svg>
+  </button>
+
+  <!-- app.js puts this in model-viewer's AR slot, so model-viewer still decides when it shows. -->
+  <template id="ar-button-template">
+    <button id="ar-button" class="page-button" slot="ar-button" type="button">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none"
+           stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+        <path d="M12 3 4 7.5v9l8 4.5 8-4.5v-9L12 3ZM4 7.5 12 12l8-4.5M12 12v9"/>
+      </svg>AR</button>
+  </template>
+
+  <dialog id="menu" aria-label="Menu">
+    <div class="sheet">
+      <button id="menu-handle" class="handle" type="button" aria-label="Close the menu"></button>
+      <h2 id="menu-title" hidden></h2>
+      <ul class="menu-list">
+        <li><a href="third-party-licenses.txt">Licences</a></li>
+      </ul>
+    </div>
+  </dialog>
+
+  <!-- app.js shows the text for the AR mode that the device uses. -->
+  <dialog id="ar-prompt" aria-labelledby="ar-prompt-title">
+    <h2 id="ar-prompt-title">Open in AR?</h2>
+    <p data-ar-mode="scene-viewer">This opens Google's app, with a link that has the addresses of this page and the model. AR uses your camera. It doesn't work on every phone: you may get a 3D view, or it may not open.</p>
+    <p data-ar-mode="quick-look">This opens Apple's AR viewer. Your browser makes the AR file on your device, so the model may look different. AR uses your camera. If AR doesn't open, you can view the model on this page.</p>
+    <p>AR works in Safari on iPhone and in Chrome on Android.</p>
+    <form method="dialog">
+      <button id="open-ar">Open AR</button>
+      <button autofocus>Stay on this page</button>
+    </form>
+  </dialog>
+</body>
+</html>
